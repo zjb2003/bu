@@ -30,6 +30,11 @@ export default function AboutPage() {
         <View className='about-card about-card--entry' onClick={() => Taro.navigateTo({ url: '/pages/skill/index' })}>
           <Text>智能体 SKILL</Text><Text className='about-card__arrow'>≫</Text>
         </View>
+        {/* 智能体演示暂时停用，保留代码以便后续恢复。
+        <View className='about-card about-card--entry' onClick={() => Taro.navigateTo({ url: '/pages/agent/index' })}>
+          <Text>智能体演示·BU小助手</Text><Text className='about-card__arrow'>≫</Text>
+        </View>
+        */}
         <View className='about-card about-card--entry' onClick={() => Taro.navigateTo({ url: '/pages/question/index' })}>
           <Text>提问箱</Text><Text className='about-card__arrow'>≫</Text>
         </View>

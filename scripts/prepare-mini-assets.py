@@ -67,21 +67,22 @@ def optimize_raster(relative: str, output_relative: str, max_width: int, quality
 
 def main() -> None:
     svg_jobs = {
-        "avator.svg": (480, True),
-        "about.svg": (1000, False),
-        "home/background.svg": (1000, True),
-        "cases/flag-football-intro/thumbnail.svg": (640, False),
+        "avator.svg": (160, True),
+        "about.svg": (600, False),
+        "home/background.svg": (640, True),
+        "cases/flag-football-intro/thumbnail.svg": (240, False),
         "cases/flag-football-intro/carousel-001.svg": (1000, False),
-        "cases/primary-volleyball-intro/carousel-001.svg": (1000, False),
-        "resources/boundless-girls/image.svg": (1000, False),
-        "resources/boundless-girls/thumbnail.svg": (400, True),
-        "resources/EV/image.svg": (1000, False),
-        "resources/EV/thumbnail.svg": (400, True),
+        "resources/boundless-girls/image.svg": (540, False),
+        "resources/boundless-girls/thumbnail.svg": (200, True),
+        "resources/EV/image.svg": (540, False),
+        "resources/EV/thumbnail.svg": (200, True),
     }
     for relative, (width, preserve_alpha) in svg_jobs.items():
         optimize_svg(relative, width, preserve_alpha=preserve_alpha)
 
-    optimize_raster("home/carousel-001.png", "home/carousel-001.jpg", 1000, 68)
+    # Generate every home slide and resource from the delivered asset manifests.
+    import subprocess
+    subprocess.run(['python', str(ROOT / 'scripts' / 'generate-resource-pack.py')], check=True)
 
     for page in range(1, 4):
         name = f"lesson-plan-page-{page:03}.jpg"
@@ -91,12 +92,8 @@ def main() -> None:
         target = f"cases/flag-football-intro/course-{page:03}.jpg"
         optimize_raster(source, target, 700, 62)
 
-    for page in range(1, 3):
-        name = f"lesson-plan-{page:03}.jpg"
-        optimize_raster(f"cases/primary-volleyball-intro/{name}", f"cases/primary-volleyball-intro/{name}", 700, 62)
-    for page in range(1, 16):
-        name = f"course-page-{page:03}.jpg"
-        optimize_raster(f"cases/primary-volleyball-intro/{name}", f"cases/primary-volleyball-intro/{name}", 700, 62)
+    # Keep the generated catalog in sync with newly added case folders.
+    subprocess.run(['python', str(ROOT / 'scripts' / 'generate-case-pack.py')], check=True)
 
 
 if __name__ == "__main__":

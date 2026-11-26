@@ -22,7 +22,7 @@ const routes: Array<{ key: NavKey; path: string; label: string; icon: string; ac
 export function BottomNav({ active }: { active: NavKey }) {
   const switchPage = (path: string) => {
     if (routes.find((route) => route.path === path)?.key === active) return
-    Taro.reLaunch({ url: path })
+    Taro.redirectTo({ url: path })
   }
 
   return <View className='bottom-nav'>

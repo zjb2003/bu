@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { BottomNav } from '../../components/BottomNav'
 import { CaseCard } from '../../components/CaseCard'
 import { FilterChips } from '../../components/FilterChips'
+import { MarqueeNotice } from '../../components/MarqueeNotice'
 import { PageHeader } from '../../components/PageHeader'
 import { SearchBox } from '../../components/SearchBox'
 import { StateView } from '../../components/StateView'
@@ -23,6 +24,7 @@ export default function CasesPage() {
   const options = useMemo(() => [{ id: 'all', name: '全部' }, ...categories.map(({ id, name }) => ({ id, name }))], [categories])
   return <View className='page cases-page'>
     <PageHeader title='案例库' />
+    <MarqueeNotice message='BoundlessUs致力于共享青年公益实践经验。你可以在这里探索身体自信、科技探索、人文体验及调研等主题案例，借鉴课程设计，激发教学创意，让优质教育资源惠及更多儿童。' />
     <ScrollView className='cases-page__scroll' scrollY>
       <View className='cases-page__search-panel'>
         <SearchBox value={query} placeholder='搜索案例' onChange={setQuery} />

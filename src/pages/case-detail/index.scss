@@ -5,8 +5,8 @@
 .case-detail__header-title { color: #151815; font-size: 32rpx; font-weight: 700; line-height: 54rpx; }
 .case-detail-page__scroll { height: calc(100vh - 174rpx); padding-bottom: 44rpx; box-sizing: border-box; }
 .case-detail__overview { background: #fff; border-radius: 0 0 38rpx 38rpx; overflow: hidden; }
-.case-detail__gallery { width: 100%; height: 430rpx; background: #d5dad2; }
-.case-detail__cover { display: block; width: 100%; height: 100%; background: #d5dad2; }
+.case-detail__gallery { width: 100%; height: 430rpx; background: #fff; transition: height .2s ease; }
+.case-detail__cover { display: block; width: 100%; height: 100%; background: #fff; }
 .case-detail__info { padding: 30rpx 38rpx 34rpx; display: flex; flex-direction: column; gap: 16rpx; background: #fff; }
 .case-detail__title { color: #151815; font-size: 38rpx; font-weight: 700; }
 .case-detail__author { color: #4d534d; font-size: 25rpx; }

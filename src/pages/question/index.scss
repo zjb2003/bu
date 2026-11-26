@@ -4,6 +4,9 @@
 .question-page__lead { display: block; margin-bottom: 34rpx; color: #626861; font-size: 26rpx; line-height: 1.6; }
 .question-page__textarea { width: 100%; min-height: 360rpx; padding: 26rpx; border-radius: 30rpx; background: #fff; box-sizing: border-box; font-size: 26rpx; }
 .question-page__count { display: block; margin: 12rpx 0 28rpx; text-align: right; color: #888e87; font-size: 21rpx; }
+.question-page__phone { display: flex; align-items: center; gap: 24rpx; margin-bottom: 28rpx; padding: 24rpx 26rpx; border-radius: 26rpx; background: #fff; color: #303730; font-size: 25rpx; }
+.question-page__phone-label { flex: none; font-weight: 700; }
+.question-page__phone-input { flex: 1; min-width: 0; font-size: 25rpx; }
 .question-page__contact { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; margin-bottom: 28rpx; padding: 24rpx 26rpx; border-radius: 26rpx; background: #e5e8e2; color: #303730; font-size: 25rpx; }
 .question-page__contact-label { flex: none; font-weight: 700; }
 .question-page__contact-value { text-align: right; word-break: break-all; }

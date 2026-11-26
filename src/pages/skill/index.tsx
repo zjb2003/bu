@@ -5,7 +5,7 @@ import './index.scss'
 const skillUrl = 'https://cloud.tsinghua.edu.cn/d/e80013401a8448c38b90/'
 
 export default function SkillPage() {
-  const copySkillUrl = () => Taro.setClipboardData({ data: skillUrl })
+  const copySkillUrl = () => Taro.setClipboardData({ data: skillUrl }).then(() => Taro.hideToast())
 
   return <View className='page skill-page'>
     <View className='skill-page__content'>

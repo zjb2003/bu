@@ -6,7 +6,7 @@
   "scripts": {
     "assets:prepare": "python scripts/prepare-mini-assets.py",
     "dev:weapp": "taro build --type weapp --watch",
-    "build:weapp": "taro build --type weapp",
+    "build:weapp": "taro build --type weapp && python scripts/pack-mini-assets.py",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

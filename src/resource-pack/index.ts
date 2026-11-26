@@ -17,44 +17,23 @@ import flagCourse004 from '../generated-assets/cases/flag-football-intro/course-
 import flagCourse005 from '../generated-assets/cases/flag-football-intro/course-005.jpg'
 import flagCourse006 from '../generated-assets/cases/flag-football-intro/course-006.jpg'
 
-import volleyballCarousel001 from '../generated-assets/cases/primary-volleyball-intro/carousel-001.svg'
-import volleyballLesson001 from '../generated-assets/cases/primary-volleyball-intro/lesson-plan-001.jpg'
-import volleyballLesson002 from '../generated-assets/cases/primary-volleyball-intro/lesson-plan-002.jpg'
-import volleyballCourse001 from '../generated-assets/cases/primary-volleyball-intro/course-page-001.jpg'
-import volleyballCourse002 from '../generated-assets/cases/primary-volleyball-intro/course-page-002.jpg'
-import volleyballCourse003 from '../generated-assets/cases/primary-volleyball-intro/course-page-003.jpg'
-import volleyballCourse004 from '../generated-assets/cases/primary-volleyball-intro/course-page-004.jpg'
-import volleyballCourse005 from '../generated-assets/cases/primary-volleyball-intro/course-page-005.jpg'
-import volleyballCourse006 from '../generated-assets/cases/primary-volleyball-intro/course-page-006.jpg'
-import volleyballCourse007 from '../generated-assets/cases/primary-volleyball-intro/course-page-007.jpg'
-import volleyballCourse008 from '../generated-assets/cases/primary-volleyball-intro/course-page-008.jpg'
-import volleyballCourse009 from '../generated-assets/cases/primary-volleyball-intro/course-page-009.jpg'
-import volleyballCourse010 from '../generated-assets/cases/primary-volleyball-intro/course-page-010.jpg'
-import volleyballCourse011 from '../generated-assets/cases/primary-volleyball-intro/course-page-011.jpg'
-import volleyballCourse012 from '../generated-assets/cases/primary-volleyball-intro/course-page-012.jpg'
-import volleyballCourse013 from '../generated-assets/cases/primary-volleyball-intro/course-page-013.jpg'
-import volleyballCourse014 from '../generated-assets/cases/primary-volleyball-intro/course-page-014.jpg'
-import volleyballCourse015 from '../generated-assets/cases/primary-volleyball-intro/course-page-015.jpg'
 
 import boundlessGirlsImage from '../generated-assets/resources/boundless-girls/image.svg'
 import boundlessGirlsThumbnail from '../generated-assets/resources/boundless-girls/thumbnail.svg'
 import evImage from '../generated-assets/resources/EV/image.svg'
 import evThumbnail from '../generated-assets/resources/EV/thumbnail.svg'
+import { generatedCases, generatedDocuments } from '../data/generated-case-pack'
 
 export const categories: CaseCategory[] = [
-  { id: 'body-confidence', name: '身体自信', sortOrder: 10 }
+  { id: 'body-confidence', name: '身体自信', sortOrder: 10 },
+  { id: 'tech-explore', name: '科技探索', sortOrder: 20 },
+  { id: 'humanities', name: '人文体验', sortOrder: 30 },
+  { id: 'survey-tool', name: '调研工具', sortOrder: 40 }
 ]
 
 const flagLessonPages = [flagLesson001, flagLesson002, flagLesson003]
 const flagCoursePages = [flagCourse001, flagCourse002, flagCourse003, flagCourse004, flagCourse005, flagCourse006]
-const volleyballLessonPages = [volleyballLesson001, volleyballLesson002]
-const volleyballCoursePages = [
-  volleyballCourse001, volleyballCourse002, volleyballCourse003, volleyballCourse004, volleyballCourse005,
-  volleyballCourse006, volleyballCourse007, volleyballCourse008, volleyballCourse009, volleyballCourse010,
-  volleyballCourse011, volleyballCourse012, volleyballCourse013, volleyballCourse014, volleyballCourse015
-]
-
-export const documents: DocumentAsset[] = [
+const legacyDocuments: DocumentAsset[] = [
   {
     id: 'flag-football-intro-lesson-plan', caseId: 'flag-football-intro', kind: 'lesson-plan',
     title: '腰旗橄榄球入门课程教案', format: 'pdf',
@@ -69,23 +48,9 @@ export const documents: DocumentAsset[] = [
     sourceFile: 'assets/cases/flag-football-intro/course.pdf',
     fileUrl: 'https://cloud.tsinghua.edu.cn/f/c6ee127782c14df5be65/?dl=1', status: 'published'
   },
-  {
-    id: 'volleyball-intro-lesson-plan', caseId: 'volleyball-intro', kind: 'lesson-plan',
-    title: '快乐排球·零基础入门课课程教案', format: 'pdf',
-    previewPages: volleyballLessonPages.map((image, index) => ({ pageNumber: index + 1, image })),
-    sourceFile: 'assets/cases/primary-volleyball-intro/lesson-plan.pdf',
-    fileUrl: 'https://cloud.tsinghua.edu.cn/f/a2fe71b2239c49c092ca/?dl=1', status: 'published'
-  },
-  {
-    id: 'volleyball-intro-course-pdf', caseId: 'volleyball-intro', kind: 'course-pdf',
-    title: '快乐排球课程 PDF', format: 'pdf',
-    previewPages: volleyballCoursePages.map((image, index) => ({ pageNumber: index + 1, image })),
-    sourceFile: 'assets/cases/primary-volleyball-intro/course.pdf',
-    fileUrl: 'https://cloud.tsinghua.edu.cn/f/079ff72e54484c01b0be/?dl=1', status: 'published'
-  }
 ]
 
-export const cases: Case[] = [
+const legacyCases: Case[] = [
   {
     id: 'flag-football-intro', slug: 'flag-football-intro', title: '腰旗橄榄球入门',
     summary: '传球、跑动、配合——用扯旗代替冲撞的安全团队运动',
@@ -95,16 +60,10 @@ export const cases: Case[] = [
     tags: ['身体自信', '4-6年级', '40min'], sortOrder: 10, status: 'published',
     documentIds: ['flag-football-intro-lesson-plan', 'flag-football-intro-course-pdf']
   },
-  {
-    id: 'volleyball-intro', slug: 'volleyball-intro', title: '快乐排球·零基础入门课',
-    summary: '垫球、传球、发球——在趣味游戏中快乐入门排球运动',
-    description: '“快乐排球·零基础入门课”是面向小学生的40分钟排球启蒙课。课程从排球的发明故事讲起，带领学生认识球场和场上角色，学习入门规则，掌握准备姿势与双手垫球基本功，并初步体验传球、上手发球和扣球动作。课程通过垫球“保龄球”、传球“接力赛”、“保卫城堡”和“泡泡龙”等趣味游戏巩固所学，同时讲解运动前、中、后的安全注意事项。',
-    coverImage: volleyballCarousel001, galleryImages: [volleyballCarousel001], author: '张丽敏',
-    categoryId: 'body-confidence', gradeRange: '1-6年级', durationMinutes: 40,
-    tags: ['身体自信', '1-6年级', '40min'], sortOrder: 20, status: 'published',
-    documentIds: ['volleyball-intro-lesson-plan', 'volleyball-intro-course-pdf']
-  }
 ]
+
+void legacyDocuments
+void legacyCases
 
 export const resources: Resource[] = [
   {
@@ -123,6 +82,9 @@ export const resources: Resource[] = [
     internalTarget: { type: 'resource-info', resourceId: 'ev' }, sortOrder: 20, status: 'published'
   }
 ]
+
+export const documents: DocumentAsset[] = generatedDocuments
+export const cases: Case[] = generatedCases
 
 export const projectProfile: ProjectProfile = {
   projectName: 'Boundless Us', heroImage: aboutHero, logo: avatar,

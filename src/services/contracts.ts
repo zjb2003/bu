@@ -6,5 +6,5 @@ export interface BoundlessService {
   getCaseDetail(caseId: string): Promise<ServiceResult<CaseDetailResult | null>>
   listResources(query: ResourceQuery): Promise<ServiceResult<ResourceListResult>>
   getProjectProfile(): Promise<ServiceResult<ProjectProfile>>
-  submitQuestion(content: string): Promise<ServiceResult<QuestionSubmission>>
+  submitQuestion(content: string, phone: string): Promise<ServiceResult<QuestionSubmission>>
 }

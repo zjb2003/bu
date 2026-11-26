@@ -1,0 +1,35 @@
+.marquee-notice {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  height: 64rpx;
+  padding: 0 36rpx 10rpx;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.marquee-notice__logo { width: 44rpx; height: 44rpx; flex: none; }
+.marquee-notice__window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1rpx solid #a8bca3;
+  border-radius: 24rpx;
+  line-height: 42rpx;
+}
+.marquee-notice__track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-notice-scroll 24s linear infinite;
+}
+.marquee-notice__message { flex: none; padding: 0 44rpx 0 20rpx; color: #303530; font-size: 22rpx; }
+
+@keyframes marquee-notice-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-notice__window { overflow-x: auto; }
+  .marquee-notice__track { animation: none; }
+  .marquee-notice__message + .marquee-notice__message { display: none; }
+}
